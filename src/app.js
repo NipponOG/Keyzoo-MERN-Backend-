@@ -191,7 +191,7 @@ app.use('/api/v1/gift-cards', maintenanceMiddleware, giftCardRoutes);
 app.use('/api/v1/wishlist', maintenanceMiddleware, wishlistRoutes);
 app.use('/api/v1/game-keys', maintenanceMiddleware, gameKeyRoutes);
 app.use('/api/v1/auth', maintenanceMiddleware, authRoutes);
-app.use('/api/v1/home/hero-sliders', maintenanceMiddleware, heroSliderPublicRoutes);
+app.use('/api/v1/hero-sliders', maintenanceMiddleware, heroSliderPublicRoutes);
 app.use('/api/v1/home/game-banners', maintenanceMiddleware, gameBannerRoutes);
 app.use('/api/v1/home/promo-banners', maintenanceMiddleware, promoBannerRoutes);
 app.use('/api/v1/home/category-banners', maintenanceMiddleware, categoryBannerRoutes);

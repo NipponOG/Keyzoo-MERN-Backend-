@@ -15,6 +15,7 @@ function createHeroSliderDocument(data = {}) {
         text: data.text?.trim() ?? '',
 
         image: data.image ?? null,
+        sideImage: data.sideImage ?? null,
         link: data.link?.trim() ?? null,
 
         price: data.price ?? null,

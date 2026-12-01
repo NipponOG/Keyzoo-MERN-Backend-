@@ -21,6 +21,7 @@ function validateSliderData(data = {}, isUpdate = false) {
         'tag',
         'text',
         'image',
+        'sideImage',
         'link',
         'price',
         'oldPrice',
@@ -120,12 +121,19 @@ function validateSliderData(data = {}, isUpdate = false) {
             );
         }
     }
+
+    // in validateSliderData, before the 'tag' check:
+    if (Object.hasOwn(data, 'sideImage')) {
+        if (data.sideImage !== null && (typeof data.sideImage !== 'string' || !data.sideImage.trim())) {
+            throw createError('Slider side image must be a non-empty string or null.');
+        }
+    }
 }
 
 function normalizeSliderData(data = {}) {
     const normalized = { ...data };
 
-    for (const field of ['title', 'tag', 'text', 'link', 'currency']) {
+    for (const field of ['title', 'tag', 'text', 'link', 'currency', 'sideImage']) {
         if (typeof normalized[field] === 'string') {
             normalized[field] = normalized[field].trim();
         }
