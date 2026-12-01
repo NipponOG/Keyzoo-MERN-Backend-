@@ -1,9 +1,10 @@
+
 'use strict';
 
 /**
- * Creates a clean homepage hero banner document.
+ * Creates a homepage hero slider document.
  */
-function createHeroBannerDocument(data = {}) {
+function createHeroSliderDocument(data = {}) {
     const now = new Date();
 
     return {
@@ -29,5 +30,5 @@ function createHeroBannerDocument(data = {}) {
 }
 
 module.exports = {
-    createHeroBannerDocument,
+    createHeroSliderDocument,
 };
