@@ -21,6 +21,8 @@ const uploadRoutes = require('./modules/uploads/upload.routes');
 const invoiceRoutes = require('./modules/invoices/invoice.routes');
 
 const heroSliderPublicRoutes = require('./modules/hero-sliders/hero-slider.public.routes');
+const categoryTilePublicRoutes = require('./modules/category-tiles/category-tile.public.routes');
+
 const gameBannerRoutes = require('./modules/game-banners/game-banner.routes');
 const promoBannerRoutes = require('./modules/promo-banners/promo-banner.routes');
 const categoryBannerRoutes = require('./modules/category-banners/category-banner.routes');
@@ -43,6 +45,8 @@ const errorMiddleware = require('./middleware/error.middleware');
 const maintenanceMiddleware = require('./middleware/maintenance.middleware');
 
 const heroSliderAdminRoutes = require('./modules/hero-sliders/hero-slider.admin.routes');
+const categoryTileAdminRoutes = require('./modules/category-tiles/category-tile.admin.routes');
+
 const gameBannerAdminRoutes = require('./modules/game-banners/game-banner.admin.routes');
 const promoBannerAdminRoutes = require('./modules/promo-banners/promo-banner.admin.routes');
 const categoryBannerAdminRoutes = require('./modules/category-banners/category-banner.admin.routes');
@@ -191,7 +195,10 @@ app.use('/api/v1/gift-cards', maintenanceMiddleware, giftCardRoutes);
 app.use('/api/v1/wishlist', maintenanceMiddleware, wishlistRoutes);
 app.use('/api/v1/game-keys', maintenanceMiddleware, gameKeyRoutes);
 app.use('/api/v1/auth', maintenanceMiddleware, authRoutes);
+
 app.use('/api/v1/hero-sliders', maintenanceMiddleware, heroSliderPublicRoutes);
+app.use('/api/v1/category-tiles', maintenanceMiddleware, categoryTilePublicRoutes);
+
 app.use('/api/v1/home/game-banners', maintenanceMiddleware, gameBannerRoutes);
 app.use('/api/v1/home/promo-banners', maintenanceMiddleware, promoBannerRoutes);
 app.use('/api/v1/home/category-banners', maintenanceMiddleware, categoryBannerRoutes);
@@ -214,7 +221,10 @@ app.use('/api/v1/admin/inventory', inventoryRoutes);
 app.use('/api/v1/admin/products', productAdminRoutes);
 app.use('/api/v1/admin/gift-cards', giftCardAdminRoutes);
 app.use('/api/v1/admin/media', mediaRoutes);
+
 app.use('/api/v1/admin/hero-sliders', heroSliderAdminRoutes);
+app.use('/api/v1/admin/category-tiles', categoryTileAdminRoutes);
+
 app.use('/api/v1/admin/game-banners', gameBannerAdminRoutes);
 app.use('/api/v1/admin/promo-banners', promoBannerAdminRoutes);
 app.use('/api/v1/admin/category-banners', categoryBannerAdminRoutes);
