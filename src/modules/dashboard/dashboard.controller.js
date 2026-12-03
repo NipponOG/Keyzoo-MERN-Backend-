@@ -1,6 +1,7 @@
 'use strict';
 
 const dashboardService = require('./dashboard.service');
+const categorySalesService = require('./category-sales.service');
 
 async function getRevenueChart(req, res, next) {
     try {
@@ -18,6 +19,19 @@ async function getRevenueChart(req, res, next) {
 async function getCategorySales(req, res, next) {
     try {
         const data = await dashboardService.getCategorySales();
+
+        res.json({
+            success: true,
+            data,
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function getMonthlyCategorySales(req, res, next) {
+    try {
+        const data = await categorySalesService.getMonthlyCategorySales(req.query.month);
 
         res.json({
             success: true,
@@ -57,6 +71,7 @@ async function getRefundsChart(req, res, next) {
 module.exports = {
     getRevenueChart,
     getCategorySales,
+    getMonthlyCategorySales,
     getOrderChart,
     getRefundsChart,
 };

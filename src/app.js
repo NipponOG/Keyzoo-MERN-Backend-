@@ -54,6 +54,7 @@ const adBannerAdminRoutes = require('./modules/ad-banners/ad-banner.admin.routes
 
 const authRoutes = require('./modules/auth/auth.routes');
 const adminRoutes = require('./modules/admin/admin.routes');
+const adminToolsRoutes = require('./modules/admin/admin.tools.routes');
 const orderRoutes = require('./modules/orders/order.routes');
 const mediaRoutes = require('./modules/media/media.routes');
 const maintenanceRoutes = require('./modules/maintenance/maintenance.routes');
@@ -214,6 +215,7 @@ app.use('/api/v1/coupons', maintenanceMiddleware, couponRoutes);
 // ─────────────────────────────────────────────
 
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/admin', adminToolsRoutes);
 app.use('/api/v1/admin/game-keys', gameKeyAdminRoutes);
 app.use('/api/v1/admin/orders', orderRoutes);
 app.use('/api/v1/admin/dashboard', dashboardRoutes);

@@ -9,6 +9,7 @@ const router = express.Router();
 
 router.get('/revenue-chart', requireAdmin, controller.getRevenueChart);
 router.get('/category-sales', requireAdmin, controller.getCategorySales);
+router.get('/category-sales/monthly', requireAdmin, controller.getMonthlyCategorySales);
 router.get('/order-chart', requireAdmin, controller.getOrderChart);
 router.get('/refunds-chart', requireAdmin, controller.getRefundsChart);
 
